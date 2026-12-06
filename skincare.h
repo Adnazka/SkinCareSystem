@@ -2,33 +2,26 @@
 #define SKINCARE_H
 
 #include <string>
-#include <cstddef>
+#include <iostream>
 using namespace std;
 
 struct InfoParent {
-    string idTipe;        
-    string namaTipe;      
-    string karakteristik; 
-    string masalahUtama;  
+    string kategori;   
+    string deskripsi;  
 };
 
 struct InfoChild {
-    string idProduk;      
-    string namaProduk;
-    string merek;     
-    string kandungan;
-    int    harga;
-    float  rating;        
-};
+    string brand;      
+    string jenis;      
+    string kandungan;  
+};                     
 
-struct ElmParent;
-struct ElmChild;
-typedef ElmParent* adrParent;
-typedef ElmChild*  adrChild;
+typedef struct ElmParent* adrParent;
+typedef struct ElmChild*  adrChild;
 
 struct ElmChild {
     InfoChild info;
-    adrChild  nextChild;   
+    adrChild  nextChild;  
 };
 
 struct ElmParent {
@@ -46,14 +39,14 @@ void dealokasiSemua(ListParent &L);
 
 adrParent createParent(InfoParent x);
 void      insertParent(ListParent &L, adrParent P);
-void      deleteParent(ListParent &L, string id);
-adrParent findParent(ListParent L, string id);
+void      deleteParent(ListParent &L, string kategori);
+adrParent findParent(ListParent L, string kategori);
 void      printParent(ListParent L);
 
 adrChild createChild(InfoChild x);
 void     insertChild(adrParent P, adrChild C);
-void     deleteChild(adrParent P, string idProduk);
-adrChild findChild(adrParent P, string idProduk);
+void     deleteChild(adrParent P, string brand, string jenis);
+adrChild findChild(adrParent P, string brand, string jenis);
 void     printChild(adrParent P);
 
 void deleteAllChild(adrParent P);
