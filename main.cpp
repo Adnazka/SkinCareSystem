@@ -32,33 +32,45 @@ InfoChild inputChild() {
     return x;
 }
 
-// ---------- Data contoh (5 parent, 9 child) ----------
+// contoh datanya
 void loadDataAwal(ListParent &L) {
     insertParent(L, createParent({"Oily Skin", "Produksi minyak berlebih, pori besar, mudah berjerawat"}));
+    insertParent(L, createParent({"oily skin", "Produksi minyak berlebih, pori besar, mudah berjerawat"}));
+
     insertParent(L, createParent({"Dry Skin", "Kurang kelembapan, terasa kasar dan mudah mengelupas"}));
+    insertParent(L, createParent({"dry skin", "Kurang kelembapan, terasa kasar dan mudah mengelupas"}));
+
     insertParent(L, createParent({"Combination Skin", "Area T-zone berminyak, area pipi cenderung kering"}));
+    insertParent(L, createParent({"combination skin", "Area T-zone berminyak, area pipi cenderung kering"}));
+
     insertParent(L, createParent({"Normal Skin", "Kadar minyak dan kelembapan seimbang"}));
+    insertParent(L, createParent({"normal skin", "Kadar minyak dan kelembapan seimbang"}));
+
+    insertParent(L, createParent({"Sensitive Skin", "Mudah kemerahan, perih, dan iritasi"}));
     insertParent(L, createParent({"Sensitive Skin", "Mudah kemerahan, perih, dan iritasi"}));
 
     insertChild(findParent(L, "Oily Skin"), createChild({"Acnes", "Facial Wash", "Salicylic Acid"}));
     insertChild(findParent(L, "Oily Skin"), createChild({"Somethinc", "Toner", "Niacinamide"}));
     insertChild(findParent(L, "Oily Skin"), createChild({"Azarine", "Sunscreen", "Zinc Oxide"}));
+
     insertChild(findParent(L, "Dry Skin"), createChild({"Cetaphil", "Facial Wash", "Glycerin"}));
     insertChild(findParent(L, "Dry Skin"), createChild({"CeraVe", "Moisturizer", "Ceramide"}));
+
     insertChild(findParent(L, "Combination Skin"), createChild({"Emina", "Moisturizer", "Aloe Vera"}));
     insertChild(findParent(L, "Combination Skin"), createChild({"Skintific", "Toner", "Hyaluronic Acid"}));
+    
     insertChild(findParent(L, "Normal Skin"), createChild({"Wardah", "Facial Wash", "Green Tea Extract"}));
     insertChild(findParent(L, "Normal Skin"), createChild({"Azarine", "Sunscreen", "Titanium Dioxide"}));
-    cout << "[OK] Data contoh dimuat (Sensitive Skin sengaja tanpa produk)." << endl;
+    cout << "[OK] Data contoh dimuat." << endl;
 }
 
-// ---------- Submenu ----------
+// parent + child menu
 void menuParent(ListParent &L) {
     int pil;
     string kategori;
     adrParent P;
     do {
-        cout << "\n=== KELOLA TIPE KULIT (PARENT) ===" << endl;
+        cout << "\n=== KELOLA TIPE KULIT ===" << endl;
         cout << "1. Tambah tipe kulit" << endl;
         cout << "2. Hapus tipe kulit" << endl;
         cout << "3. Cari tipe kulit" << endl;
@@ -90,7 +102,7 @@ void menuChild(ListParent &L) {
     adrParent P;
     adrChild C;
     do {
-        cout << "\n=== KELOLA PRODUK SKINCARE (CHILD) ===" << endl;
+        cout << "\n=== KELOLA PRODUK SKINCARE ===" << endl;
         cout << "1. Tambah produk ke tipe kulit" << endl;
         cout << "2. Hapus produk dari tipe kulit" << endl;
         cout << "3. Cari produk pada tipe kulit" << endl;
@@ -127,7 +139,7 @@ void menuChild(ListParent &L) {
     } while (pil != 0);
 }
 
-// ---------- Program utama ----------
+// main program
 int main() {
     ListParent L;
     int pil;
@@ -135,9 +147,9 @@ int main() {
 
     do {
         cout << "\n====== SKINCARE RECOMMENDATION SYSTEM ======" << endl;
-        cout << "1. Kelola Tipe Kulit (Parent)" << endl;
-        cout << "2. Kelola Produk Skincare (Child)" << endl;
-        cout << "3. Tampilkan Semua Data (printAll)" << endl;
+        cout << "1. Kelola Tipe Kulit " << endl;
+        cout << "2. Kelola Produk Skincare " << endl;
+        cout << "3. Tampilkan Semua Data " << endl;
         cout << "4. Muat Data Contoh" << endl;
         cout << "0. Keluar" << endl;
         pil = bacaInt("Pilih: ");
